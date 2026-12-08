@@ -1,0 +1,117 @@
+.preview {
+  min-inline-size: 0;
+  border: 1px solid var(--line, #c9ced1);
+  background: var(--panel, #fff);
+  color: var(--ink, #232628);
+}
+
+.monitor {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #191c1e;
+}
+
+.poster,
+.placeholder,
+.video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.poster {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.placeholder {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  color: #d4d9db;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.video {
+  object-fit: contain;
+  background: #191c1e;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video[data-preview-frame="visible"] {
+  opacity: 1;
+}
+
+.audio {
+  display: none;
+}
+
+.transport {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border-block-start: 1px solid var(--line, #c9ced1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--line, #c9ced1);
+  background: transparent;
+  color: var(--ink, #232628);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:first-child:not(:disabled) {
+  border-color: var(--accent, #4b6370);
+}
+
+.button:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--accent, #4b6370) 11%, var(--panel, #fff));
+}
+
+.button:not(:disabled):not([aria-disabled="true"]):active {
+  background: color-mix(in srgb, var(--accent, #4b6370) 19%, var(--panel, #fff));
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent, #4b6370);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  color: var(--muted, #62676b);
+  cursor: default;
+}
+
+.notice {
+  margin: 0;
+  color: var(--muted, #62676b);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
