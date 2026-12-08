@@ -147,6 +147,7 @@ test("plays distinct sample openings, applies a reviewed title and copies credit
   expect(copied).toContain(`Title:\n${safeTitle}\n\nDescription:\n`);
   expect(copied).toContain("\n\nThumbnail:\n");
   expect(copied).toContain("\n\nOpening:\n");
+  expect(copied).toContain("\n\nAngle:\nThe wrong date on the radio");
   expect(copied).not.toContain(unsafeTitle);
 });
 

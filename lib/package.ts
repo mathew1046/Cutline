@@ -3,7 +3,7 @@ export function withCredits(description: string, credits: string): string {
 }
 
 export function uploadPackage(
-  copy: { title: string; description: string; hashtags: string; thumbnail: string; opening: string },
+  copy: { title: string; description: string; hashtags: string; thumbnail: string; opening: string; angle: string },
   credits: string,
 ): string {
   return [
@@ -12,5 +12,6 @@ export function uploadPackage(
     `Hashtags:\n${copy.hashtags}`,
     `Thumbnail:\n${copy.thumbnail}`,
     `Opening:\n${copy.opening}`,
+    `Angle:\n${copy.angle}`,
   ].join("\n\n");
 }

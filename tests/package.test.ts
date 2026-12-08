@@ -8,6 +8,7 @@ const copy = {
   hashtags: "#ShortFilm #SciFi",
   thumbnail: "TOMORROW, LIVE",
   opening: "Tune in one day early.",
+  angle: "A forecast from tomorrow",
 };
 
 test("withCredits leaves the description untouched when credits are empty", () => {
@@ -21,7 +22,7 @@ test("withCredits appends the exact credits string, including whitespace-only in
   assert.equal(withCredits("", "Ari"), "\n\nAri");
 });
 
-test("uploadPackage labels all five fields and appends only the supplied credits in the description", () => {
+test("uploadPackage labels all six fields and appends only the supplied credits in the description", () => {
   const credits = "  Written by Ari\r\nMusic by Lin\n ";
   const expected = (description: string) => [
     "Title:\nThe Tomorrow Frequency",
@@ -29,6 +30,7 @@ test("uploadPackage labels all five fields and appends only the supplied credits
     "Hashtags:\n#ShortFilm #SciFi",
     "Thumbnail:\nTOMORROW, LIVE",
     "Opening:\nTune in one day early.",
+    "Angle:\nA forecast from tomorrow",
   ].join("\n\n");
 
   assert.equal(uploadPackage(copy, credits), expected(`${copy.description}\n\n${credits}`));
