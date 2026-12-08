@@ -1,0 +1,16 @@
+[
+  {"mark":"start","title":"From footage to upload package","caption":"Cutline turns a source brief into three pitches and helps check the title against the evidence."},
+  {"mark":"sample","title":"01 / Load the ferry sample","caption":"Start with the bundled footage and timestamped source notes."},
+  {"mark":"pitches-request","title":"02 / Generate pitches","caption":"Ask Cutline for three approaches to the same brief."},
+  {"mark":"pitches-result","title":"02 / Compare three pitches","caption":"Each pitch takes a different angle on the same evidence."},
+  {"mark":"fog","title":"03 / Play the fog opening","caption":"Preview the cut against the original footage. Preview audio is re-synced from the source."},
+  {"mark":"radio","title":"04 / Play the radio opening","caption":"The radio opening uses a different moment from the same sample."},
+  {"mark":"challenge","title":"05 / Try an unsupported title","caption":"“A Ferry That Travels Through Time” promises something the source never shows."},
+  {"mark":"review-request","title":"06 / Check the title","caption":"Ask Cutline to flag what the source cannot support."},
+  {"mark":"review-result","title":"06 / Read the evidence check","caption":"Review the flagged title and proposed rewrite before applying it."},
+  {"mark":"apply","title":"07 / Apply the rewrite","caption":"Replace the unsupported title in the editor."},
+  {"mark":"copy","title":"08 / Copy the corrected package","caption":"The copied upload package includes the revised title."},
+  {"mark":"topic","title":"09 / Try a topic alone","caption":"Load the topic example without footage or timestamps."},
+  {"mark":"topic-request","title":"09 / Generate from a topic","caption":"The same workflow can start without a source clip."},
+  {"mark":"topic-result","title":"09 / Three text-only pitches","caption":"The angle ideas are available even when there’s no preview footage."}
+]
