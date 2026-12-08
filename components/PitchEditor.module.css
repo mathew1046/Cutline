@@ -1,0 +1,370 @@
+.editor {
+  --control-line: color-mix(in srgb, var(--line) 38%, var(--muted));
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  color: var(--ink);
+}
+
+.heading,
+.reviewHeading {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.heading {
+  font-size: 1.2rem;
+  font-weight: 735;
+  line-height: 1.15;
+}
+
+.reviewHeading {
+  font-size: 1.0625rem;
+}
+
+.titleGroup,
+.fieldGroup,
+.field {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.titleGroup,
+.fieldGroup {
+  gap: 0.5rem;
+}
+
+.fields {
+  display: grid;
+  gap: 0.875rem;
+  min-inline-size: 0;
+}
+
+.field {
+  gap: 0.3125rem;
+}
+
+.label {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.controlRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  align-items: start;
+  gap: 0.25rem;
+}
+
+.control {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.25rem;
+  background: var(--panel);
+  color: var(--ink);
+  caret-color: var(--deep);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+textarea.control {
+  resize: vertical;
+}
+
+.control:hover {
+  border-color: var(--muted);
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.control::selection,
+.creditText::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button,
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.button {
+  padding: 0.5rem 0.75rem;
+}
+
+.copyButton {
+  inline-size: 2.75rem;
+  padding: 0;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.button svg,
+.copyButton svg {
+  flex: none;
+}
+
+.button:not(:disabled):hover,
+.copyButton:not(:disabled):hover {
+  background: var(--wash);
+  color: var(--deep);
+}
+
+.button:not(:disabled):active,
+.copyButton:not(:disabled):active {
+  background: color-mix(in srgb, var(--wash), var(--line) 55%);
+}
+
+.button:disabled,
+.copyButton:disabled {
+  color: var(--muted);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.control:focus-visible,
+.button:focus-visible,
+.copyButton:focus-visible,
+.previewLink:focus-visible {
+  outline: 2px solid var(--focus, var(--deep));
+  outline-offset: 2px;
+}
+
+.titleActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.count,
+.timecode {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.countNumber,
+.timecode {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.count[data-over-limit="true"],
+.error {
+  color: var(--danger);
+}
+
+.hint,
+.error,
+.copyStatus {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hint,
+.copyStatus {
+  color: var(--muted);
+}
+
+.credits {
+  margin-inline-end: 3rem;
+  padding-block: 0.5rem 0.125rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.creditText {
+  margin: 0.375rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: break-spaces;
+}
+
+.review {
+  display: grid;
+  gap: 0.625rem;
+  margin-block: 0.375rem 0.125rem;
+  padding-block: 0.875rem 1rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.reviewHeader,
+.evidenceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.375rem 0.625rem;
+}
+
+.verdict {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.verdict[data-support="supported"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.verdict[data-support="partial"] {
+  background: var(--wash);
+}
+
+.verdict[data-support="unsupported"] {
+  background: color-mix(in srgb, var(--panel), var(--danger) 10%);
+  color: var(--danger);
+}
+
+.verdict[data-support="unverified"] {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.findings {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.findings dd,
+.quote,
+.suggestion {
+  margin: 0.1875rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.evidence {
+  padding-block-start: 0.625rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.evidence .hint:not(:first-child) {
+  margin-block-start: 0.375rem;
+}
+
+.previewLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-underline-offset: 0.18em;
+}
+
+.previewLink:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rewrite {
+  padding-block-start: 0.625rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.suggestion {
+  font-weight: 650;
+}
+
+.rewrite .button {
+  margin-block-start: 0.5rem;
+}
+
+.packageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.packageButton {
+  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.packageButton:not(:disabled):hover {
+  background: color-mix(in srgb, var(--accent), var(--ink) 8%);
+}
+
+.packageButton:not(:disabled):active {
+  background: color-mix(in srgb, var(--accent), var(--ink) 14%);
+}
+
+.copyStatus {
+  display: grid;
+  align-content: center;
+  flex: 1 1 6rem;
+  min-block-size: 2lh;
+}
+
+.manualDialog {
+  box-sizing: border-box;
+  inline-size: min(32rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.25rem;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.manualDialog::backdrop {
+  background: color-mix(in srgb, var(--deep) 50%, transparent);
+}
+
+.manualDialog .hint {
+  margin-block: 0.375rem 0.75rem;
+}
+
+.manualActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 0.625rem;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
