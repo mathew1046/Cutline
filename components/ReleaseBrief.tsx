@@ -17,7 +17,7 @@ export default function ReleaseBrief({ engine }: { engine: ReturnType<typeof use
   const [attemptedName, setAttemptedName] = useState("");
   const {
     brief, updateBrief, source, attachMedia, mediaError, generate, generating, generateError,
-    cueErrors, cutoffError, approvedCount, excludedCount,
+    cueErrors, cutoffError, approvedCount, excludedCount, pitches,
   } = engine;
   const isFilm = brief.type === "film";
   const remainingCueErrors = Math.max(0, cueErrors.length - MAX_VISIBLE_CUE_ERRORS);
@@ -108,6 +108,9 @@ export default function ReleaseBrief({ engine }: { engine: ReturnType<typeof use
                 <CircleAlert size={16} aria-hidden="true" />
                 {generateError}
               </p>
+            ) : null}
+            {pitches.length > 0 && !generating ? (
+              <a className={styles.pitchJump} href="#pitch-board">View pitches <ArrowRight size={15} aria-hidden="true" /></a>
             ) : null}
           </div>
         </div>

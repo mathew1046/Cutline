@@ -249,7 +249,7 @@ function PreviewSession({ source, openingCue, evidenceCue }: PreviewProps) {
   const openingRange = duration === null ? null : cueRange(openingCue, duration);
   const evidenceRange = duration === null ? null : cueRange(evidenceCue, duration);
   const active = playback.phase === "starting" || playback.phase === "playing";
-  const usePoster = hasMedia && source?.kind === "video" && load.kind !== "error" && source.poster;
+  const usePoster = hasMedia && source?.kind === "video" && (openingRange || evidenceRange) && source.poster;
   const MonitorIcon = source?.kind === "audio" ? AudioLines : Film;
 
   let monitorLabel = !source ? "No media loaded" : source.kind === "audio" ? "Audio preview" : "Video preview";
@@ -277,6 +277,28 @@ function PreviewSession({ source, openingCue, evidenceCue }: PreviewProps) {
 
   return (
     <div className={styles.preview}>
+      <div className={styles.transport}>
+        <div className={styles.actions}>
+          {openingCue ? (
+            <button type="button" className={`${styles.button} ${styles.playOpening}`} onClick={() => startPreview("opening", openingCue)} disabled={!openingRange}>
+              <Play size={15} aria-hidden="true" />
+              Play opening
+            </button>
+          ) : null}
+          {evidenceCue ? (
+            <button type="button" className={styles.button} onClick={() => startPreview("evidence", evidenceCue)} disabled={!evidenceRange}>
+              <Play size={15} aria-hidden="true" />
+              Play evidence
+            </button>
+          ) : null}
+          <button type="button" className={styles.button} onClick={pausePreview} aria-disabled={!active} tabIndex={active ? 0 : -1}>
+            <Pause size={15} aria-hidden="true" />
+            Pause
+          </button>
+        </div>
+        <p className={styles.notice} role="status">{status}</p>
+      </div>
+
       <div className={styles.monitor}>
         {usePoster ? (
           <div className={styles.poster} style={{ backgroundImage: `url(${JSON.stringify(source.poster)})` }} />
@@ -293,25 +315,6 @@ function PreviewSession({ source, openingCue, evidenceCue }: PreviewProps) {
         ) : null}
       </div>
 
-      <div className={styles.transport}>
-        <div className={styles.actions}>
-          <button type="button" className={styles.button} onClick={() => startPreview("opening", openingCue)} disabled={!openingRange}>
-            <Play size={15} aria-hidden="true" />
-            Play opening
-          </button>
-          {evidenceCue ? (
-            <button type="button" className={styles.button} onClick={() => startPreview("evidence", evidenceCue)} disabled={!evidenceRange}>
-              <Play size={15} aria-hidden="true" />
-              Play evidence
-            </button>
-          ) : null}
-          <button type="button" className={styles.button} onClick={pausePreview} aria-disabled={!active} tabIndex={active ? 0 : -1}>
-            <Pause size={15} aria-hidden="true" />
-            Pause
-          </button>
-        </div>
-        <p className={styles.notice} role="status">{status}</p>
-      </div>
     </div>
   );
 }

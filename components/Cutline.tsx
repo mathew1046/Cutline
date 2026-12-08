@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {
-  Aperture, ArrowDownRight, AudioLines, Check, CirclePlay, Clapperboard, CloudFog,
+  Aperture, ArrowDownRight, AudioLines, Check, Clapperboard, Clock3, CloudFog,
   Film, LockKeyhole, MessageSquareQuote, Music2, Radio, Scissors, SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
@@ -102,15 +102,14 @@ function PitchCard({ pitch, cue, index, selected, onSelect }: {
       onClick={onSelect}
     >
       <span className={styles.cardTop}>
-        <span className={styles.cardNumber} aria-hidden="true">0{index + 1}</span>
-        <span className={styles.angle}>{pitch.angle || `Pitch ${index + 1}`}</span>
+        <strong className={styles.cardTitle}>{pitch.title || "Untitled pitch"}</strong>
         <span className={styles.cardArrow} aria-hidden="true">
           {selected ? <Check size={15} /> : <ArrowDownRight size={15} />}
         </span>
       </span>
-      <strong className={styles.cardTitle}>{pitch.title || "Untitled pitch"}</strong>
+      <span className={styles.angle}>{pitch.angle || `Pitch ${index + 1}`}</span>
       <span className={styles.cardFoot}>
-        {cue ? <><CirclePlay size={14} aria-hidden="true" /> {formatTimestamp(cue.start)}–{formatTimestamp(cue.end)}</>
+        {cue ? <><Clock3 size={14} aria-hidden="true" /> {formatTimestamp(cue.start)}–{formatTimestamp(cue.end)}</>
           : <span>{pitch.cueId ? "Cue unavailable" : "Storyboard opening"}</span>}
       </span>
     </button>
@@ -118,13 +117,15 @@ function PitchCard({ pitch, cue, index, selected, onSelect }: {
 }
 
 function PitchBoard({ engine }: { engine: Engine }) {
-  const { pitches, pitchCues, selectPitch, selectedIndex, generating, brief } = engine;
+  const { pitches, pitchCues, selectPitch, selectedIndex, generating, brief, source } = engine;
+  const isSample = source?.url === SAMPLE.mediaUrl;
   return (
-    <section aria-labelledby="pitch-board-title" id="pitch-board" className={styles.board}>
+    <section aria-labelledby="pitch-board-title" id="pitch-board" className={styles.board} tabIndex={-1}>
       <div className={styles.boardHeader}>
         <div>
           <h2 id="pitch-board-title">Pitch board</h2>
-          <p>{pitches.length > 0 ? "Pick an angle to open its preview and copy." : "Three distinct angles for the same release."}</p>
+          <p>{isSample ? <><strong>The Last Ferry</strong> sample. </> : null}
+            {pitches.length > 0 ? "Pick an angle to open its preview and copy." : "Three distinct angles for the same release."}</p>
         </div>
         <span className={styles.boardCount} role="status">
           {generating ? "Drafting pitches…" : `${pitches.length} / 3 pitches`}
@@ -132,18 +133,23 @@ function PitchBoard({ engine }: { engine: Engine }) {
       </div>
 
       {pitches.length > 0 ? (
-        <div className={styles.pitchGrid} role="group" aria-label="Generated pitches">
-          {pitches.map((pitch, index) => (
-            <PitchCard
-              key={index}
-              pitch={pitch}
-              cue={pitchCues[index]}
-              index={index}
-              selected={index === selectedIndex}
-              onSelect={() => selectPitch(index)}
-            />
-          ))}
-        </div>
+        <>
+          <div className={styles.pitchGrid} role="group" aria-label={isSample ? "The Last Ferry sample pitches" : "Generated pitches"}>
+            {pitches.map((pitch, index) => (
+              <PitchCard
+                key={index}
+                pitch={pitch}
+                cue={pitchCues[index]}
+                index={index}
+                selected={index === selectedIndex}
+                onSelect={() => selectPitch(index)}
+              />
+            ))}
+          </div>
+          <a href="#upload-metadata" className={styles.editorJump}>
+            Edit &amp; copy <ArrowDownRight size={15} aria-hidden="true" />
+          </a>
+        </>
       ) : (
         <ul className={styles.pitchGrid} aria-label="Example pitch angles">
           {lenses[brief.type].map(({ label, note, Icon }, index) => (
@@ -164,11 +170,14 @@ function PitchBoard({ engine }: { engine: Engine }) {
 
 function CueMonitor({ engine }: { engine: Engine }) {
   const { source, openingCue, evidenceCue, selectedPitch, previewInvalidated } = engine;
-  const showingMedia = Boolean(source && selectedPitch);
-  const showingStoryboard = Boolean(selectedPitch && !showingMedia);
+  const posterCue = openingCue ?? evidenceCue;
+  const showingMedia = Boolean(source && posterCue);
+  const showingStoryboard = Boolean(selectedPitch && !(source && openingCue));
   const cueTime = openingCue && `${formatTimestamp(openingCue.start)}–${formatTimestamp(openingCue.end)}`;
   const previewSource = source?.url === SAMPLE.mediaUrl
-    ? { ...source, poster: openingCue?.id === "cue-2" ? "/media/ferry-radio.webp" : openingCue ? source.poster : undefined }
+    ? { ...source, poster: posterCue
+      ? SAMPLE.openingStills.find(({ time }) => time >= posterCue.start && time < posterCue.end)?.url
+      : undefined }
     : source;
 
   return (
@@ -182,8 +191,9 @@ function CueMonitor({ engine }: { engine: Engine }) {
 
       {showingMedia ? (
         <MediaPreview source={previewSource} openingCue={openingCue} evidenceCue={evidenceCue} />
-      ) : (
-        <div className={`${styles.storyboard} ${showingStoryboard ? styles.hasStory : ""}`}>
+      ) : null}
+      {showingStoryboard || !selectedPitch ? (
+        <div className={`${styles.storyboard} ${showingStoryboard ? styles.hasStory : ""} ${showingMedia ? styles.afterMedia : ""}`}>
           <span className={styles.cropMarks} aria-hidden="true" />
           {showingStoryboard ? (
             <>
@@ -198,7 +208,7 @@ function CueMonitor({ engine }: { engine: Engine }) {
             </>
           )}
         </div>
-      )}
+      ) : null}
 
       {openingCue ? (
         <div className={styles.cueNote}>
@@ -208,10 +218,10 @@ function CueMonitor({ engine }: { engine: Engine }) {
         </div>
       ) : previewInvalidated ? (
         <p className={styles.previewMessage} role="status">This opening is no longer approved for this source or cutoff. Generate new pitches to link a new cue.</p>
-      ) : showingMedia ? (
-        <p className={styles.previewMessage}>No cue was selected for this pitch. Its opening idea is a storyboard suggestion.</p>
       ) : showingStoryboard ? (
-        <p className={styles.previewMessage}>A suggested opening, not a moment from uploaded media.</p>
+        <p className={styles.previewMessage}>{source
+          ? "No cue was selected for this opening. The storyboard above is a suggestion."
+          : "A suggested opening, not a moment from uploaded media."}</p>
       ) : null}
     </section>
   );

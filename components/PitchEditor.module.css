@@ -6,6 +6,28 @@
   color: var(--ink);
 }
 
+.editorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem .75rem;
+}
+
+.backLink { display: none; }
+
+@media (max-width: 1160px) {
+  .backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    color: var(--focus);
+    font-size: .82rem;
+    font-weight: 700;
+  }
+}
+
 .heading,
 .reviewHeading {
   margin: 0;

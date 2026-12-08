@@ -12,5 +12,9 @@ export const SAMPLE = {
   cutoff: "00:50",
   mediaUrl: "/media/last-ferry.mp4",
   posterUrl: "/media/last-ferry-poster.webp",
+  openingStills: [
+    { time: 7.12, url: "/media/ferry-fog.webp" },
+    { time: 43.78, url: "/media/ferry-radio.webp" },
+  ],
   name: "The Last Ferry.mp4",
 } as const;

@@ -207,6 +207,8 @@
 
 .boardHeader h2 { font-size: 1.55rem; }
 .boardHeader p, .emptyEditor > p { margin: .33rem 0 0; color: var(--muted); font-size: .86rem; }
+.boardHeader p strong { font-weight: 720; }
+.editorJump { display: none; }
 
 .boardCount {
   flex: none;
@@ -265,7 +267,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.angle { color: #33533f; font-size: .755rem; font-weight: 740; line-height: 1.37; }
+.angle { color: #33533f; font-size: .8rem; font-weight: 590; line-height: 1.35; }
 .cardArrow { flex: none; margin-inline-start: auto; color: #3d674a; line-height: 1; }
 .cardTitle { font-size: 1rem; line-height: 1.25; font-weight: 725; letter-spacing: -.018em; }
 
@@ -350,6 +352,7 @@
 .storyboard > span:not(.cropMarks) { font-size: .78rem; }
 .hasStory { text-align: start; justify-items: start; aspect-ratio: auto; align-content: start; padding: 1.2rem 1.35rem; }
 .hasStory p { white-space: pre-wrap; font-weight: 510; line-height: 1.5; }
+.afterMedia { margin-top: .8rem; }
 
 .cropMarks::before, .cropMarks::after {
   content: "";
@@ -405,6 +408,16 @@
   .workbench { grid-template-columns: clamp(16.7rem, 29vw, 19rem) minmax(0, 1fr); }
   .pitchGrid { gap: .55rem; }
   .pitchCard, .emptyPitch { padding: .66rem; }
+  .editorJump {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    margin-top: .35rem;
+    color: var(--focus);
+    font-size: .86rem;
+    font-weight: 700;
+  }
   .selectedArea { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
 }
 
@@ -419,16 +432,19 @@
 
 @media (max-width: 640px) {
   .frame { width: min(100% - 1.6rem, 86rem); }
+  .intro { gap: .95rem; padding-block: 1.1rem .9rem; }
   .introCopy h1 { font-size: clamp(2.3rem, 9vw, 3.45rem); }
   .introCopy p { margin-top: .7rem; }
-  .headerInner { min-height: 0; gap: .6rem; flex-wrap: wrap; padding-block: .65rem; }
+  .headerInner { min-height: 0; gap: .3rem .6rem; flex-wrap: wrap; padding-block: .5rem; }
   .wordmark { gap: .4rem; }
   .wordmark svg { width: 1.8rem; height: 1.8rem; }
   .wordmark span { font-size: 1.29rem; }
   .examples { gap: .26rem; flex-wrap: wrap; }
   .examples button { padding-inline: .42rem; gap: .3rem; font-size: .75rem; }
   .examples button svg { width: .875rem; height: .875rem; }
-  .sampleInfo { padding-inline: .6rem; }
+  .sampleImage { height: clamp(5.65rem, 24vw, 9rem); }
+  .sampleInfo { padding-inline: .6rem; min-height: 2.5rem; gap: .35rem; }
+  .sampleInfo strong { white-space: nowrap; }
   .sampleCues > span { padding-inline: .35rem; }
   .pitchGrid { grid-template-columns: 1fr; }
   .pitchCard { min-height: 0; padding: .75rem; }
@@ -441,9 +457,10 @@
 }
 
 @media (max-width: 360px) {
-  .sampleCues > span { gap: .24rem; }
-  .sampleCues svg { width: .73rem; }
-  .introCopy h1 { font-size: 2.2rem; }
+  .sampleCues { gap: .15rem; font-size: .66rem; }
+  .sampleCues > span { gap: .24rem; padding: .28rem .3rem; }
+  .sampleCues svg { width: .7rem; }
+  .introCopy h1 { font-size: clamp(1.8rem, 9.4vw, 2.1rem); }
   .examples { width: 100%; }
 }
 

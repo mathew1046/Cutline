@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { ArrowUp, Check, Copy } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type Ref } from "react";
 import type { PitchCopy, PitchDraft, useCutline } from "./useCutline";
 import type { TitleReview } from "@/lib/contracts";
@@ -101,8 +101,11 @@ function SelectedPitchEditor({ engine, pitch }: { engine: Engine; pitch: PitchDr
   }
 
   return (
-    <section className={styles.editor} aria-labelledby={`${id}-heading`}>
-      <h2 className={styles.heading} id={`${id}-heading`}>Upload metadata</h2>
+    <section id="upload-metadata" className={styles.editor} aria-labelledby={`${id}-heading`} tabIndex={-1}>
+      <div className={styles.editorHeader}>
+        <h2 className={styles.heading} id={`${id}-heading`}>Upload metadata</h2>
+        <a className={styles.backLink} href="#pitch-board"><ArrowUp size={14} aria-hidden="true" /> Back to pitches</a>
+      </div>
 
       <div className={styles.titleGroup}>
         {renderField("title")}

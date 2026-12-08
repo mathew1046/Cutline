@@ -165,6 +165,9 @@ test("tightening the cutoff and changing the source invalidate stale evidence", 
   const actionable = page.locator(':not(:disabled):not([aria-disabled="true"])');
   await expect(button(page, "Play evidence").and(actionable)).toHaveCount(0);
   await expect(button(page, "Play opening").and(actionable)).toHaveCount(0);
+  const preview = page.getByRole("region", { name: "Opening preview" });
+  await expect(preview.getByText("Storyboard", { exact: true })).toBeVisible();
+  await expect(preview.getByText(/let the marine forecast play long enough/i)).toBeVisible();
   // Check the original player too: removing it from the DOM must stop playback.
   await expect.poll(() => previousPlayer.evaluate((element) => element.paused)).toBe(true);
   await previousPlayer.dispose();
@@ -173,6 +176,34 @@ test("tightening the cutoff and changing the source invalidate stale evidence", 
   await expect(briefInput(page)).toHaveValue(/After the Beep/);
   await expect(page.locator("video, audio")).toHaveCount(0);
   await expect(pitchCards(page)).toHaveCount(0);
+});
+
+test("keeps pitches comparable on desktop and links the stacked mobile workflow", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await button(page, "Load sample").click();
+  await generate(page);
+  const positions = () => pitchCards(page).evaluateAll((cards) => cards.map((card) => {
+    const { x, y } = card.getBoundingClientRect();
+    return { x, y };
+  }));
+  const desktop = await positions();
+  expect(new Set(desktop.map(({ x }) => x)).size).toBe(3);
+  expect(new Set(desktop.map(({ y }) => y)).size).toBe(1);
+  await expect(button(page, "Play opening")).toBeInViewport();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await positions();
+  expect(new Set(mobile.map(({ x }) => x)).size).toBe(1);
+  expect(mobile[0].y).toBeLessThan(mobile[1].y);
+  expect(mobile[1].y).toBeLessThan(mobile[2].y);
+  await page.getByRole("link", { name: "View pitches", exact: true }).click();
+  await expect(page).toHaveURL(/#pitch-board$/);
+  await page.getByRole("link", { name: "Edit & copy", exact: true }).click();
+  await expect(page).toHaveURL(/#upload-metadata$/);
+  await expect(titleInput(page)).toBeInViewport();
+  await page.getByRole("link", { name: "Back to pitches", exact: true }).click();
+  await expect(page).toHaveURL(/#pitch-board$/);
 });
 
 test("auditions a local audio file from a blob URL only within its approved cue", async ({ page, request }) => {
