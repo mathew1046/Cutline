@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:34:25Z",
+  "title": "Design System: Cutline",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Citrine", "tonalRamp": ["oklch(15% 0.0208 115.4)", "oklch(25% 0.0515 115.4)", "oklch(37% 0.0790 115.4)", "oklch(49% 0.1070 115.4)", "oklch(61% 0.1376 115.4)", "oklch(73% 0.1418 115.4)", "oklch(85% 0.1277 115.4)", "oklch(95% 0.0511 115.4)"] },
+      "accent-ink": { "role": "primary", "displayName": "Accent Ink", "tonalRamp": ["oklch(15% 0.0145 159.8)", "oklch(25% 0.0251 159.8)", "oklch(37% 0.0347 159.8)", "oklch(49% 0.0424 159.8)", "oklch(61% 0.0468 159.8)", "oklch(73% 0.0482 159.8)", "oklch(85% 0.0434 159.8)", "oklch(95% 0.0174 159.8)"] },
+      "canvas": { "role": "neutral", "displayName": "Chart Stock", "tonalRamp": ["oklch(15% 0.0040 106.6)", "oklch(25% 0.0069 106.6)", "oklch(37% 0.0095 106.6)", "oklch(49% 0.0116 106.6)", "oklch(61% 0.0128 106.6)", "oklch(73% 0.0132 106.6)", "oklch(85% 0.0119 106.6)", "oklch(95% 0.0048 106.6)"] },
+      "panel": { "role": "neutral", "displayName": "Panel", "tonalRamp": ["oklch(15% 0.0032 112.4)", "oklch(25% 0.0055 112.4)", "oklch(37% 0.0076 112.4)", "oklch(49% 0.0093 112.4)", "oklch(61% 0.0102 112.4)", "oklch(73% 0.0106 112.4)", "oklch(85% 0.0095 112.4)", "oklch(95% 0.0038 112.4)"] },
+      "rail": { "role": "neutral", "displayName": "Brief Rail", "tonalRamp": ["oklch(15% 0.0057 119.8)", "oklch(25% 0.0099 119.8)", "oklch(37% 0.0137 119.8)", "oklch(49% 0.0167 119.8)", "oklch(61% 0.0184 119.8)", "oklch(73% 0.0190 119.8)", "oklch(85% 0.0171 119.8)", "oklch(95% 0.0068 119.8)"] },
+      "ink": { "role": "neutral", "displayName": "Spruce Ink", "tonalRamp": ["oklch(15% 0.0094 181.9)", "oklch(25% 0.0162 181.9)", "oklch(37% 0.0225 181.9)", "oklch(49% 0.0274 181.9)", "oklch(61% 0.0303 181.9)", "oklch(73% 0.0312 181.9)", "oklch(85% 0.0281 181.9)", "oklch(95% 0.0112 181.9)"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "tonalRamp": ["oklch(15% 0.0088 167.1)", "oklch(25% 0.0152 167.1)", "oklch(37% 0.0210 167.1)", "oklch(49% 0.0257 167.1)", "oklch(61% 0.0284 167.1)", "oklch(73% 0.0292 167.1)", "oklch(85% 0.0263 167.1)", "oklch(95% 0.0105 167.1)"] },
+      "deep": { "role": "neutral", "displayName": "Deep Spruce", "tonalRamp": ["oklch(15% 0.0103 179.8)", "oklch(25% 0.0179 179.8)", "oklch(37% 0.0248 179.8)", "oklch(49% 0.0303 179.8)", "oklch(61% 0.0334 179.8)", "oklch(73% 0.0345 179.8)", "oklch(85% 0.0310 179.8)", "oklch(95% 0.0124 179.8)"] },
+      "line": { "role": "neutral", "displayName": "Line", "tonalRamp": ["oklch(15% 0.0067 139.0)", "oklch(25% 0.0117 139.0)", "oklch(37% 0.0161 139.0)", "oklch(49% 0.0197 139.0)", "oklch(61% 0.0218 139.0)", "oklch(73% 0.0224 139.0)", "oklch(85% 0.0202 139.0)", "oklch(95% 0.0081 139.0)"] },
+      "wash": { "role": "neutral", "displayName": "Wash", "tonalRamp": ["oklch(15% 0.0067 123.6)", "oklch(25% 0.0116 123.6)", "oklch(37% 0.0160 123.6)", "oklch(49% 0.0195 123.6)", "oklch(61% 0.0215 123.6)", "oklch(73% 0.0222 123.6)", "oklch(85% 0.0200 123.6)", "oklch(95% 0.0080 123.6)"] },
+      "pitch": { "role": "neutral", "displayName": "Pitch", "tonalRamp": ["oklch(15% 0.0036 116.8)", "oklch(25% 0.0063 116.8)", "oklch(37% 0.0087 116.8)", "oklch(49% 0.0106 116.8)", "oklch(61% 0.0117 116.8)", "oklch(73% 0.0121 116.8)", "oklch(85% 0.0109 116.8)", "oklch(95% 0.0043 116.8)"] },
+      "pitch-selected": { "role": "neutral", "displayName": "Selected Pitch", "tonalRamp": ["oklch(15% 0.0137 118.0)", "oklch(25% 0.0237 118.0)", "oklch(37% 0.0328 118.0)", "oklch(49% 0.0401 118.0)", "oklch(61% 0.0442 118.0)", "oklch(73% 0.0456 118.0)", "oklch(85% 0.0410 118.0)", "oklch(95% 0.0164 118.0)"] },
+      "monitor": { "role": "neutral", "displayName": "Monitor", "tonalRamp": ["oklch(15% 0.0018 236.8)", "oklch(25% 0.0031 236.8)", "oklch(37% 0.0043 236.8)", "oklch(49% 0.0053 236.8)", "oklch(61% 0.0058 236.8)", "oklch(73% 0.0060 236.8)", "oklch(85% 0.0054 236.8)", "oklch(95% 0.0022 236.8)"] },
+      "danger": { "displayName": "Brick", "tonalRamp": ["oklch(15% 0.0381 29.0)", "oklch(25% 0.0731 29.0)", "oklch(37% 0.1012 29.0)", "oklch(49% 0.1237 29.0)", "oklch(61% 0.1364 29.0)", "oklch(73% 0.1406 29.0)", "oklch(85% 0.0798 29.0)", "oklch(95% 0.0247 29.0)"] },
+      "focus": { "displayName": "Focus Green", "tonalRamp": ["oklch(15% 0.0185 164.5)", "oklch(25% 0.0321 164.5)", "oklch(37% 0.0444 164.5)", "oklch(49% 0.0543 164.5)", "oklch(61% 0.0599 164.5)", "oklch(73% 0.0617 164.5)", "oklch(85% 0.0555 164.5)", "oklch(95% 0.0222 164.5)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Fluid introduction headline." },
+      "headline": { "displayName": "Headline", "purpose": "Pitch board heading at desktop size." },
+      "title": { "displayName": "Section title", "purpose": "Opening preview and upload metadata headings." },
+      "body": { "displayName": "Body", "purpose": "Workspace prose and control text." },
+      "label": { "displayName": "Field label", "purpose": "Form labels in the upload editor." },
+      "timecode": { "displayName": "Opening timecode", "purpose": "Cue ranges and technical readouts use system mono." }
+    },
+    "shadows": [
+      { "name": "workbench", "value": "0 10px 24px rgb(35 64 40 / 7%)", "purpose": "Lift the whole workbench softly from the chart-stock canvas." },
+      { "name": "sample-plate", "value": "0 9px 20px rgb(20 44 40 / 11%)", "purpose": "Lift the framed sample still without elevating interior sections." }
+    ],
+    "motion": [
+      { "name": "pitch-state", "value": "background-color 140ms, border-color 140ms", "purpose": "Hover and selection feedback; disabled for reduced motion." },
+      { "name": "masthead-action-state", "value": "background-color 150ms, border-color 150ms", "purpose": "Example button hover feedback; disabled for reduced motion." },
+      { "name": "generate-spinner", "value": "900ms linear infinite", "purpose": "Loading indicator rotates one turn per cycle; static for reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "stack-preview-and-editor", "value": "1160px" },
+      { "name": "stack-workbench", "value": "780px" },
+      { "name": "stack-pitch-board", "value": "640px" },
+      { "name": "compact-masthead-and-cues", "value": "360px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Generate pitches",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Citrine brief submit action with an inline loading state.",
+      "html": "<button type=\"button\" class=\"ds-generate\">Generate pitches <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></button>",
+      "css": ".ds-generate{display:inline-flex;align-items:center;justify-content:space-between;gap:.4375rem;min-block-size:2.875rem;padding:.5rem .75rem;border:1px solid var(--accent-ink,#163626);border-radius:.25rem;background:var(--accent,#dceb77);color:var(--accent-ink,#163626);font:730 .9375rem/1.2 Onest,system-ui,sans-serif;text-align:start;cursor:pointer}.ds-generate svg{flex:none}.ds-generate:hover:not([aria-disabled=true]){background:color-mix(in srgb,var(--accent,#dceb77) 84%,var(--ink,#142c28))}.ds-generate:active:not([aria-disabled=true]){background:color-mix(in srgb,var(--accent,#dceb77) 74%,var(--ink,#142c28))}.ds-generate:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:2px}.ds-generate[aria-disabled=true]{border-color:color-mix(in srgb,var(--muted,#4d6259) 68%,var(--line,#cbd6c8));background:var(--wash,#e5ebdb);color:var(--muted,#4d6259);cursor:wait}"
+    },
+    {
+      "name": "Copy upload package",
+      "kind": "button",
+      "refersTo": "button-package",
+      "description": "The primary export action beneath the editable metadata.",
+      "html": "<button type=\"button\" class=\"ds-package\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy upload package</button>",
+      "css": ".ds-package{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:2.75rem;padding:.5rem .75rem;border:1px solid var(--ink,#142c28);border-radius:.25rem;background:var(--accent,#dceb77);color:var(--accent-ink,#163626);font:650 .875rem/1.25 Onest,system-ui,sans-serif;cursor:pointer}.ds-package svg{flex:none}.ds-package:not(:disabled):hover{background:color-mix(in srgb,var(--accent,#dceb77),var(--ink,#142c28) 8%);color:var(--deep,#102b26)}.ds-package:not(:disabled):active{background:color-mix(in srgb,var(--accent,#dceb77),var(--ink,#142c28) 14%)}.ds-package:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:2px}"
+    },
+    {
+      "name": "Check title",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined secondary action that checks the current title and thumbnail together.",
+      "html": "<button type=\"button\" class=\"ds-review-button\">Check title</button>",
+      "css": ".ds-review-button{display:inline-flex;align-items:center;min-block-size:2.75rem;padding:.5rem .75rem;border:1px solid color-mix(in srgb,var(--line,#cbd6c8) 38%,var(--muted,#4d6259));border-radius:.25rem;background:transparent;color:var(--ink,#142c28);font:650 .875rem/1.25 Onest,system-ui,sans-serif;cursor:pointer}.ds-review-button:not(:disabled):hover{background:var(--wash,#e5ebdb);color:var(--deep,#102b26)}.ds-review-button:not(:disabled):active{background:color-mix(in srgb,var(--wash,#e5ebdb),var(--line,#cbd6c8) 55%)}.ds-review-button:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:2px}.ds-review-button:disabled{color:var(--muted,#4d6259);opacity:.7;cursor:not-allowed}"
+    },
+    {
+      "name": "Copy field",
+      "kind": "button",
+      "refersTo": "button-copy-field",
+      "description": "A quiet icon-only copy action aligned with an editable field.",
+      "html": "<button type=\"button\" class=\"ds-field-copy\" aria-label=\"Copy title\" title=\"Copy title\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg></button>",
+      "css": ".ds-field-copy{display:inline-flex;align-items:center;justify-content:center;inline-size:2.75rem;min-block-size:2.75rem;padding:0;border:1px solid transparent;border-radius:.25rem;background:transparent;color:var(--muted,#4d6259);cursor:pointer}.ds-field-copy:not(:disabled):hover{background:var(--wash,#e5ebdb);color:var(--deep,#102b26)}.ds-field-copy:not(:disabled):active{background:color-mix(in srgb,var(--wash,#e5ebdb),var(--line,#cbd6c8) 55%)}.ds-field-copy:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:2px}.ds-field-copy:disabled{opacity:.7;cursor:not-allowed}"
+    },
+    {
+      "name": "Brief field",
+      "kind": "input",
+      "refersTo": "field-brief",
+      "description": "A labeled panel-colored field; invalid state is carried by the edge and associated message.",
+      "html": "<label class=\"ds-brief-field\">Brief<textarea class=\"ds-brief-control\" rows=\"4\" required placeholder=\"A short documentary about a cinema on its last night.\"></textarea></label>",
+      "css": ".ds-brief-field{display:grid;gap:.3125rem;color:var(--ink,#142c28);font:670 .875rem/1.35 Onest,system-ui,sans-serif}.ds-brief-control{min-inline-size:0;min-block-size:2.75rem;display:block;resize:vertical;padding:.5625rem .625rem;border:1px solid color-mix(in srgb,var(--muted,#4d6259) 68%,var(--line,#cbd6c8));border-radius:.25rem;background:var(--panel,#fbfcf4);color:var(--ink,#142c28);font:400 .875rem/1.45 Onest,system-ui,sans-serif}.ds-brief-control::placeholder{color:var(--muted,#4d6259);opacity:1}.ds-brief-control:hover{border-color:var(--muted,#4d6259)}.ds-brief-control[aria-invalid=true]{border-color:var(--danger,#9a3228)}.ds-brief-control:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:2px}@media(pointer:coarse){.ds-brief-control{font-size:1rem}}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "custom",
+      "refersTo": "masthead",
+      "description": "Deep spruce utility bar with the Cutline mark and two example actions.",
+      "html": "<header class=\"ds-masthead\"><span class=\"ds-wordmark\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 36 36\" aria-hidden=\"true\"><rect width=\"36\" height=\"36\" rx=\"8\" fill=\"var(--accent,#dceb77)\"/><path fill=\"var(--deep,#102b26)\" d=\"M8 9h13l-5.3 8H8zm20 10h-7.7L15 27h13z\"/><path stroke=\"var(--deep,#102b26)\" stroke-linecap=\"round\" stroke-width=\"1.7\" d=\"m13 25 10-14\"/></svg>Cutline</span><div class=\"ds-examples\" aria-label=\"Examples\" role=\"group\"><button type=\"button\" class=\"ds-topic\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/></svg>Load topic example</button><button type=\"button\" class=\"ds-sample\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11 2 7l17.5-4.5 1 4L3 11m3.18-5.72 3.1 3.9m3.02-5.72 3.02 3.96\"/></svg>Load sample</button></div></header>",
+      "css": ".ds-masthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;min-block-size:4.25rem;padding-inline:.84rem;background:var(--deep,#102b26);color:var(--panel,#fbfcf4);border-bottom:1px solid #476055;font-family:Onest,system-ui,sans-serif}.ds-wordmark{display:inline-flex;align-items:center;gap:.625rem;font-size:1.55rem;font-weight:755;letter-spacing:-.035em}.ds-examples{display:flex;flex-wrap:wrap;gap:.5rem}.ds-examples button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:2.75rem;padding:.4rem .84rem;border:1px solid transparent;border-radius:.5rem;background:transparent;color:inherit;white-space:nowrap;font:640 .85rem Onest,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms,border-color 150ms}.ds-examples .ds-topic{color:#d4e2d4}.ds-examples .ds-sample{border-color:#67806a;background:#203e33}.ds-sample svg{color:var(--accent,#dceb77)}.ds-examples button:hover{background:#315142;border-color:#8ba28b}.ds-examples button:focus-visible{outline:2px solid var(--accent,#dceb77);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-examples button{transition:none}}"
+    },
+    {
+      "name": "Release type selector",
+      "kind": "custom",
+      "refersTo": "release-type-selected",
+      "description": "Two equal film and song radio segments with an ink-filled selected state.",
+      "html": "<div class=\"ds-release-type\" role=\"radiogroup\" aria-label=\"Release type\"><label class=\"ds-segment\"><input type=\"radio\" name=\"ds-release-type\" value=\"film\" checked/><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 3v18m10-18v18M3 7.5h4M3 12h18M3 16.5h4m10-9h4m-4 9h4\"/></svg>Film</span></label><label class=\"ds-segment\"><input type=\"radio\" name=\"ds-release-type\" value=\"song\"/><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/></svg>Song</span></label></div>",
+      "css": ".ds-release-type{--ds-edge:color-mix(in srgb,var(--muted,#4d6259) 68%,var(--line,#cbd6c8));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ds-edge);border-radius:.25rem;background:var(--panel,#fbfcf4);color:var(--ink,#142c28);font:570 .875rem/1.5 Onest,system-ui,sans-serif}.ds-segment{position:relative}.ds-segment+.ds-segment{border-inline-start:1px solid var(--ds-edge)}.ds-segment input{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;cursor:pointer}.ds-segment span{display:flex;align-items:center;justify-content:center;gap:.4375rem;min-block-size:2.75rem;padding-inline:.375rem}.ds-segment:first-child span{border-start-start-radius:.1875rem;border-end-start-radius:.1875rem}.ds-segment:last-child span{border-start-end-radius:.1875rem;border-end-end-radius:.1875rem}.ds-segment:hover span,.ds-segment:active span{background:var(--wash,#e5ebdb)}.ds-segment input:checked+span{background:var(--ink,#142c28);color:var(--panel,#fbfcf4);font-weight:700}.ds-segment input:focus-visible+span{position:relative;z-index:1;outline:2px solid var(--focus,#356450);outline-offset:3px;pointer-events:none}@media(forced-colors:active){.ds-segment input:checked+span{background:Highlight;color:HighlightText}}"
+    },
+    {
+      "name": "Supported verdict",
+      "kind": "chip",
+      "refersTo": "verdict-supported",
+      "description": "Solid citrine with a text label means the pitch promise is supported.",
+      "html": "<span class=\"ds-verdict\">Supported</span>",
+      "css": ".ds-verdict{padding:.125rem .5rem;border:1px solid transparent;border-radius:.25rem;background:var(--accent,#dceb77);color:var(--accent-ink,#163626);font:650 .8125rem/1.45 Onest,system-ui,sans-serif}"
+    },
+    {
+      "name": "Pitch card",
+      "kind": "card",
+      "refersTo": "pitch-card",
+      "description": "A title-first pitch with its angle and a clock-marked cue range. The selected card adds a tinted fill and checkmark.",
+      "html": "<button type=\"button\" class=\"ds-pitch\" aria-pressed=\"true\"><span class=\"ds-pitch-top\"><strong class=\"ds-pitch-title\">What the Fog Won’t Let Us See</strong><svg class=\"ds-pitch-state\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span class=\"ds-pitch-angle\">An atmospheric mystery</span><span class=\"ds-pitch-cue\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/></svg>00:04–00:10</span></button>",
+      "css": ".ds-pitch{display:flex;flex-direction:column;align-items:stretch;gap:.6rem;min-inline-size:0;min-block-size:8.45rem;padding:.8rem;border:1px solid var(--line,#cbd6c8);border-radius:.65rem;background:#f4f6ed;color:var(--ink,#142c28);font-family:Onest,system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;cursor:pointer;transition:background-color 140ms,border-color 140ms}.ds-pitch:hover{border-color:#749180;background:#edf3e3}.ds-pitch[aria-pressed=true]{border-color:#6a885f;background:#e7efcd}.ds-pitch:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:3px}.ds-pitch-top{display:flex;min-inline-size:0;align-items:flex-start;gap:.42rem}.ds-pitch-angle{color:#33533f;font-size:.8rem;font-weight:590;line-height:1.35}.ds-pitch-state{flex:none;margin-inline-start:auto;color:#3d674a}.ds-pitch-title{font-size:1rem;line-height:1.25;font-weight:725;letter-spacing:-.018em}.ds-pitch-cue{display:flex;align-items:center;gap:.3rem;margin-top:auto;color:var(--muted,#4d6259);font:.72rem/1.35 var(--mono,ui-monospace,monospace)}@media(prefers-reduced-motion:reduce){.ds-pitch{transition:none}}"
+    },
+    {
+      "name": "Opening monitor and transport",
+      "kind": "custom",
+      "refersTo": "media-monitor",
+      "description": "Cue-bounded transport above the shared media well, shown in its audio state.",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-transport\"><div class=\"ds-transport-actions\"><button type=\"button\" class=\"ds-play-opening\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 4 14 8-14 8z\"/></svg>Play opening</button><button type=\"button\" aria-disabled=\"true\" tabindex=\"-1\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/></svg>Pause</button></div><p class=\"ds-transport-status\" role=\"status\">Play up to six seconds from a cue.</p></div><div class=\"ds-monitor\" aria-hidden=\"true\"><svg width=\"27\" height=\"27\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 10v3m4-7v11m4-14v18m4-13v7m4-10v13m4-8v3\"/></svg><span>Audio preview</span></div></div>",
+      "css": ".ds-preview{min-inline-size:0;border:1px solid var(--line,#cbd6c8);border-radius:.65rem;background:var(--panel,#fbfcf4);color:var(--ink,#142c28);overflow:hidden;font:400 .8125rem/1.5 Onest,system-ui,sans-serif}.ds-monitor{display:grid;place-content:center;justify-items:center;gap:.625rem;aspect-ratio:16/9;overflow:hidden;background:#191c1e;color:#d4d9db;text-align:center}.ds-transport{display:grid;gap:.5rem;padding:.625rem .75rem;border-block-end:1px solid var(--line,#cbd6c8)}.ds-transport-actions{display:flex;flex-wrap:wrap;gap:.375rem}.ds-transport button{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-block-size:2.75rem;padding:.375rem .625rem;border:1px solid var(--line,#cbd6c8);border-radius:.3rem;background:transparent;color:inherit;font:600 .8125rem/1.5 Onest,system-ui,sans-serif;cursor:pointer}.ds-transport button:not(:disabled):not([aria-disabled=true]):hover{background:var(--wash,#e5ebdb)}.ds-transport button:not(:disabled):not([aria-disabled=true]):active{background:color-mix(in srgb,var(--accent,#dceb77) 19%,var(--panel,#fbfcf4))}.ds-transport button:focus-visible{outline:2px solid var(--focus,#356450);outline-offset:2px}.ds-transport button.ds-play-opening:not(:disabled){border-color:#6a885f;background:var(--accent,#dceb77);color:var(--accent-ink,#163626)}.ds-transport button.ds-play-opening:not(:disabled):hover{background:#cfdc6e}.ds-transport button:is(:disabled,[aria-disabled=true]){color:var(--muted,#4d6259);cursor:default}.ds-transport-status{margin:0;color:var(--muted,#4d6259);font:.75rem/1.5 var(--mono,ui-monospace,monospace);font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signal Almanac",
+    "overview": "Cutline looks like a studio workbench on pale chart stock. Strong Onest headings, spruce ink, and fine rules make pitches and source evidence easy to scan together. Citrine acts as a signal, not a backdrop.\n\nThe media stays distinct from the tools: dark framing gives the source image and timecodes their own register, while the brief and editor stay light and readable.",
+    "keyCharacteristics": [
+      "Pale chart stock, spruce ink, and a restrained citrine signal.",
+      "Ruled working groups with large, legible titles and mono timecodes.",
+      "Dark media frames; visibly different empty, playable, and storyboard states."
+    ],
+    "rules": [
+      { "name": "The Citrine Signal Rule", "body": "Use citrine for primary actions, approval signals, and selected high-contrast details, not as a general surface fill.", "section": "colors" },
+      { "name": "The Timecode Rule", "body": "Set timestamps, timed inputs, pitch indices and counts, and transport notices in system mono. Use tabular figures where counts or time values update; keep ordinary labels in Onest.", "section": "typography" },
+      { "name": "The Ruled Interior Rule", "body": "Separate neighboring working groups with hairline rules and tonal shifts instead of nested raised cards.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the cue time, evidence text, and playback action close together.",
+      "Do show selection and verdicts with labels or marks as well as color."
+    ],
+    "donts": [
+      "Don't present placeholder angles or a storyboard as generated proof or playable footage.",
+      "Don't add stacked card treatments or turn citrine into a general-purpose panel color."
+    ]
+  }
+}
