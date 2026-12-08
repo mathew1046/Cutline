@@ -5,6 +5,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -73,7 +74,7 @@ def ass_time(seconds):
     return f"{h}:{m:02}:{s:02}.{cs:02}"
 
 
-def frame_video(raw, framed, beats, times, take):
+def frame_video(raw, framed, beats, times, take, model):
     # ASS is simple static text outside the app frame, not a recreation of the UI.
     # The app screen stays pixel-for-pixel; only the 8px timing rail is discarded.
     ass = [f"""[Script Info]
@@ -97,12 +98,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
         ass.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},{style},,0,0,0,,{{\\pos({x},{y})}}{text}")
 
     event("Masthead", times["start"], times["end"], 240, 17, "CUTLINE / PRODUCT WALKTHROUGH")
-    event("Mode", times["start"], times["end"], 1680, 18,
-          "FIXTURE DEMO  ·  NO LIVE MODEL CALLS" if take["mode"] == "fixture" else "LIVE DEMO  ·  PREVIEW AUDIO RE-SYNCED")
+    mode_label = "FIXTURE DEMO  ·  NO LIVE MODEL CALLS" if take["mode"] == "fixture" else (
+        f"LIVE / {model.upper()}  ·  PREVIEW AUDIO RE-SYNCED" if model else "LIVE DEMO  ·  PREVIEW AUDIO RE-SYNCED"
+    )
+    event("Mode", times["start"], times["end"], 1680, 18, mode_label)
+    verdict = {"supported": "Supported", "partial": "Partial support", "unsupported": "Unsupported",
+               "unverified": "Unverified"}.get(take["evidence"].get("titleSupport"))
     for i, beat in enumerate(beats):
         start = times[beat["mark"]]
         end = times[beats[i + 1]["mark"]] if i + 1 < len(beats) else times["end"]
-        event("Title", start, end, 240, 966, beat["title"])
+        title = f"06 / Title review: {verdict}" if beat["mark"] == "review-result" and verdict else beat["title"]
+        event("Title", start, end, 240, 966, title)
         event("Detail", start, end, 240, 1010, beat["caption"])
 
     framed.with_name("callouts.ass").write_text("\n".join(ass) + "\n", encoding="utf-8")
@@ -145,10 +151,12 @@ def load_registry():
     return registry
 
 
-def assembly(take_file, dest, review_only):
+def assembly(take_file, dest, review_only, model=None):
     take = json.loads(take_file.read_text(encoding="utf-8"))
     if take["version"] != 1 or take["mode"] not in {"fixture", "live"} or not take["evidence"]["copiedPackageVerified"]:
         raise ValueError("Expected a complete, verified Cutline capture.json")
+    if model is not None and (take["mode"] != "live" or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,31}", model)):
+        raise ValueError("--model must be a short model ID, and is only valid for a live take")
     raw = take_file.with_name(take["raw"])
     work = take_file.parent / "edit"
     work.mkdir(exist_ok=True)
@@ -171,7 +179,8 @@ def assembly(take_file, dest, review_only):
 
     review_keys = ("start", "sample", "pitches-result", "fog-playing", "radio-playing", "challenge",
                    "review-result", "apply", "copy", "topic-result")
-    review_times = [times[key] + (2.7 if key == "challenge" else 1.5) for key in review_keys]
+    review_times = [times["review-request"] - 0.8 if key == "challenge" else times[key] + 1.5
+                    for key in review_keys]
     if review_only:
         results = tool("frame_sampler", {"input_path": str(raw), "strategy": "timestamps",
                        "timestamps": review_times, "output_dir": str(work / "raw-review"), "format": "png"})
@@ -183,7 +192,7 @@ def assembly(take_file, dest, review_only):
     # frame sampling. There is no fallback to another render runtime.
     from schemas.artifacts import validate_artifact
     framed = work / "framed-capture.mp4"
-    frame_video(raw, framed, beats, times, take)
+    frame_video(raw, framed, beats, times, take, model)
     tracks = []
     audio_cues = []
     for preview in take["previews"]:
@@ -246,7 +255,8 @@ def assembly(take_file, dest, review_only):
     samples = [edited_time(t, spans) for t in review_times]
     frame_result = tool("frame_sampler", {"input_path": str(render), "strategy": "timestamps",
                                          "timestamps": samples, "output_dir": str(work / "frames"), "format": "png"})
-    save_json(work / "verification.json", {"mode": take["mode"], "routine": "OpenMontage screen-demo real_capture",
+    save_json(work / "verification.json", {"mode": take["mode"], "model_label": model,
+               "routine": "OpenMontage screen-demo real_capture",
               "runtime": "ffmpeg", "duration": rendered_duration, "evidence": take["evidence"],
               "source_marks": times, "audio_cues": audio_cues, "audio_mix": mix_result,
               "openmontage_render": result, "probe": render_probe, "sampled_frames": frame_result,
@@ -278,5 +288,6 @@ if __name__ == "__main__":
         "CUTLINE_DEMO_OUTPUT_DIR", "/tmp/opencode/cutline-demo"
     )))
     parser.add_argument("--review-only", action="store_true", help="Sample raw capture frames without rendering")
+    parser.add_argument("--model", help="Label a live take with the model ID configured on the recorded server")
     args = parser.parse_args()
-    assembly(args.take.resolve(), args.output_dir.resolve(), args.review_only)
+    assembly(args.take.resolve(), args.output_dir.resolve(), args.review_only, args.model)

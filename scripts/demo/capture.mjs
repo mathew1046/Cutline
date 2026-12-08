@@ -108,6 +108,17 @@ async function click(locator) {
   await locator.click();
 }
 
+async function submit(locator, endpoint) {
+  const [response] = await Promise.all([
+    page.waitForResponse((response) => response.url() === new URL(`/api/${endpoint}`, baseUrl).href
+      && response.request().method() === 'POST', { timeout: 30_000 }),
+    locator.click(),
+  ]);
+  const result = await response.json();
+  assert(response.ok(), `Cutline /api/${endpoint} returned HTTP ${response.status()}: ${result.error ?? 'Unexpected response'}`);
+  return result;
+}
+
 async function choosePitch(label, cueRange) {
   const anchored = cards.filter({ hasText: cueRange });
   assert(await anchored.count() > 0, `No pitch opens on the ${label} cue. Regenerate the sample and try again.`);
@@ -171,7 +182,8 @@ async function generate(prefix) {
   const generateButton = button(/^Generate pitches$/i);
   await moveTo(generateButton);
   await mark(`${prefix}-request`);
-  await generateButton.click();
+  const { pitches } = await submit(generateButton, 'generate');
+  assert.equal(pitches?.length, 3, 'Expected three pitches from the generation route');
   await hold(230); // Ensure the request marker reaches the screencast, even on a fast stub.
   await expect(cards).toHaveCount(3, { timeout });
   await expect(cards.first()).toBeVisible({ timeout });
@@ -190,6 +202,8 @@ async function capture() {
 
   await mark('sample');
   await click(sample);
+  const credits = await page.getByRole('textbox', { name: /^Approved credits\b/i }).inputValue();
+  assert(credits.trim(), 'The loaded sample must supply approved credits');
   await hold(4_100);
   await generate('pitches');
   await hold(5_400);
@@ -207,7 +221,8 @@ async function capture() {
   const check = button(/^Check title$/i);
   await moveTo(check);
   await mark('review-request');
-  await check.click();
+  const { review } = await submit(check, 'review');
+  assert(review?.rewrite && review.support !== 'supported', 'Expected the review to flag the time-travel claim');
   await hold(230);
   const apply = button(/^Apply rewrite$/i);
   await expect(apply).toBeEnabled({ timeout });
@@ -219,7 +234,7 @@ async function capture() {
   await click(apply);
   await expect(title).not.toHaveValue(badTitle);
   const correctedTitle = (await title.inputValue()).trim();
-  assert(correctedTitle, 'Applied rewrite was empty');
+  assert.equal(correctedTitle, review.rewrite, 'The title should match the review’s exact rewrite');
   await title.scrollIntoViewIfNeeded();
   await hold(5_200);
 
@@ -228,8 +243,9 @@ async function capture() {
   await click(button(/^Copy upload package$/i));
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()), { timeout: 5_000 })
     .toContain(correctedTitle);
-  assert(!(await page.evaluate(() => navigator.clipboard.readText())).includes(badTitle),
-    'Upload package still contains the title flagged for rewrite');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert(!copied.includes(badTitle), 'Upload package still contains the title flagged for rewrite');
+  assert(copied.includes(`\n\n${credits}\n\nHashtags:\n`), 'Upload package does not contain the exact sample credits');
   await hold(5_500);
 
   await mark('topic');
@@ -244,7 +260,8 @@ async function capture() {
   await mark('end');
   await hold(450);
 
-  const evidence = { correctedTitle, copiedPackageVerified: true, sourcePitchCount: 3, topicPitchCount: 3 };
+  const evidence = { correctedTitle, titleSupport: review.support, evidenceCueId: review.cueId,
+    copiedPackageVerified: true, copiedCreditsVerified: true, sourcePitchCount: 3, topicPitchCount: 3 };
   if (mode === 'fixture') {
     const calls = (await fixtureCalls()).filter(({ id }) => id > fixtureCursor);
     const names = calls.map(({ body }) => body.text.format.name);
