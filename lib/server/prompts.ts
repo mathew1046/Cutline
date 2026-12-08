@@ -8,9 +8,9 @@ ${evidenceRules}
 
 Give exactly three pitches with genuinely different editorial angles, not three phrasings of the same hook. Pick angles from this release: for a film, consider premise, atmosphere, or a filmmaking detail; for a song, consider mood, a musical hook, or a listen-for detail. Fit the supplied audience if present. Keep every promise grounded in the brief or approved cues.
 
-For each pitch provide a short angle label, a viewer-facing title, a short upload description, 3–5 distinct hashtags beginning with # and containing no spaces, a thumbnail concept with a concrete focal point, and a specific first shot or sound for the opening. Write what the creator could actually cut or make, not engagement projections or generic advice.
+For each pitch provide a short angle label, a viewer-facing title no longer than 100 characters, a short upload description, 3–5 distinct hashtags beginning with # and containing no spaces, a thumbnail concept with a concrete focal point, and a specific first shot or sound for the opening. Write what the creator could actually cut or make, not engagement projections or generic advice.
 
-If approved cues are available, anchor each opening in an appropriate cue and return its ID. Prefer different IDs when they support different angles; reuse a cue rather than force an irrelevant one. If no approved cue is available, set cueId to null and describe the opening as a storyboard proposal, not as existing footage or audio.`;
+If approved cues are available, anchor each opening in an appropriate cue and return its ID. When at least two cues support distinct angles, use different IDs across the set; reuse a cue rather than force an irrelevant one. If no approved cue is available, set cueId to null and describe the opening as a storyboard proposal, not as existing footage or audio.`;
 
 export const reviewInstructions = `You are Cutline's title-fit editor. Judge the edited title and thumbnail together against what the supplied material actually establishes, not against click potential.
 
