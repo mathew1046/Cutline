@@ -204,6 +204,11 @@ test("keeps pitches comparable on desktop and links the stacked mobile workflow"
   await expect(titleInput(page)).toBeInViewport();
   await page.getByRole("link", { name: "Back to pitches", exact: true }).click();
   await expect(page).toHaveURL(/#pitch-board$/);
+
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/");
+  await expect(briefInput(page)).toBeInViewport();
+  await expect(page.getByRole("figure").getByText("00:50")).toBeInViewport({ ratio: 1 });
 });
 
 test("auditions a local audio file from a blob URL only within its approved cue", async ({ page, request }) => {

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import {
   Aperture, ArrowDownRight, AudioLines, Check, Clapperboard, Clock3, CloudFog,
-  Film, LockKeyhole, MessageSquareQuote, Music2, Radio, Scissors, SlidersHorizontal,
+  Film, LockKeyhole, MessageSquareQuote, Music2, SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
 import type { Cue } from "@/lib/cues";
@@ -80,11 +80,11 @@ function SamplePlate() {
       </div>
       <figcaption className={styles.sampleInfo}>
         <strong>The Last Ferry</strong>
-        <div className={styles.sampleCues} aria-label="Sample opening and spoiler timecodes">
-          <span title="Fog opening"><CloudFog size={14} aria-hidden="true" /> <time>00:04</time></span>
-          <span title="Radio opening"><Radio size={14} aria-hidden="true" /> <time>00:42</time></span>
-          <span title="Spoiler cutoff"><Scissors size={14} aria-hidden="true" /> <time>{SAMPLE.cutoff}</time></span>
-        </div>
+        <dl className={styles.sampleCues} aria-label="Sample timecodes">
+          <div><dt>Fog</dt><dd><time dateTime="PT4S">00:04</time></dd></div>
+          <div><dt>Radio</dt><dd><time dateTime="PT42S">00:42</time></dd></div>
+          <div><dt>Cutoff</dt><dd><time dateTime="PT50S">{SAMPLE.cutoff}</time></dd></div>
+        </dl>
       </figcaption>
     </figure>
   );

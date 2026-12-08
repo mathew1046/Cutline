@@ -142,9 +142,10 @@
 
 .sampleInfo {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .65rem;
+  gap: .35rem .85rem;
   min-height: 2.85rem;
   padding: .35rem .85rem;
 }
@@ -153,22 +154,27 @@
 
 .sampleCues {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: .2rem;
+  column-gap: .7rem;
+  row-gap: .35rem;
+  min-width: 0;
+  margin: 0;
   color: #d9e5d6;
   font: .73rem/1.1 var(--mono);
 }
 
-.sampleCues > span {
+.sampleCues > div {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  padding: .4rem .48rem;
-  border: 1px solid #597568;
-  border-radius: .3rem;
+  gap: .3rem;
+  white-space: nowrap;
 }
 
-.sampleCues > span:last-child { margin-inline-start: .18rem; color: var(--accent); border-style: dashed; }
+.sampleCues > div + div { border-inline-start: 1px solid #597568; padding-inline-start: .7rem; }
+.sampleCues > div:last-child { color: var(--accent); }
+.sampleCues dt { font-family: Onest, system-ui, sans-serif; font-weight: 630; }
+.sampleCues dd { margin: 0; }
 
 .workbench {
   display: grid;
@@ -443,9 +449,7 @@
   .examples button { padding-inline: .42rem; gap: .3rem; font-size: .75rem; }
   .examples button svg { width: .875rem; height: .875rem; }
   .sampleImage { height: clamp(5.65rem, 24vw, 9rem); }
-  .sampleInfo { padding-inline: .6rem; min-height: 2.5rem; gap: .35rem; }
-  .sampleInfo strong { white-space: nowrap; }
-  .sampleCues > span { padding-inline: .35rem; }
+  .sampleInfo { padding-inline: .6rem; min-height: 2.5rem; }
   .pitchGrid { grid-template-columns: 1fr; }
   .pitchCard { min-height: 0; padding: .75rem; }
   .emptyPitch { min-height: 0; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: .65rem; }
@@ -457,9 +461,8 @@
 }
 
 @media (max-width: 360px) {
-  .sampleCues { gap: .15rem; font-size: .66rem; }
-  .sampleCues > span { gap: .24rem; padding: .28rem .3rem; }
-  .sampleCues svg { width: .7rem; }
+  .sampleCues { --cue-gap: .5rem; column-gap: var(--cue-gap); }
+  .sampleCues > div + div { padding-inline-start: var(--cue-gap); }
   .introCopy h1 { font-size: clamp(1.8rem, 9.4vw, 2.1rem); }
   .examples { width: 100%; }
 }
